@@ -1,0 +1,36 @@
+class Rule
+  DEFAULT_HIDDEN: bool
+
+  DEFAULT_REDUCTION: ReductionType
+
+  attr_reader hide: bool
+
+  attr_reader reduction: ReductionType
+
+  # (hide: Boolean, reduction: ReductionType) -> Rule
+  def initialize: (bool hide, ReductionType reduction) -> void
+
+  # "abstract" method
+  # (index: Int, runner: Gll) -> Nothing
+  def parse: (int index, Gll runner) -> void
+
+  # "abstract" method
+  # (index: Int, runner: Gll) -> Nothing
+  def full_parse: (int index, Gll runner) -> void
+
+  # "abstract" method
+  # (hide: Boolean) -> Rule
+  def with_hide_tag: (bool hide) -> Rule
+
+  # "abstract" method
+  # (red: ReductionType) -> Rule
+  def with_reduction: (ReductionType red) -> Rule
+
+  def hide_in_result: () -> Rule
+
+  def include_in_result: () -> Rule
+
+  def merge_to_top: () -> Rule
+
+  def to_s: () -> string
+end

@@ -1,0 +1,15 @@
+class ReductionType
+  attr_reader tag: Symbol
+
+  attr_reader type: Symbol
+
+  attr_reader is_hidden: bool
+
+  def initialize: (Symbol tag, Symbol `type`, bool is_hidden) -> void
+
+  def self.merging: () -> ReductionType
+  def self.initial: () -> ReductionType
+  def self.tagged_tree: (Symbol key) -> ReductionType
+
+  def apply_standard_reduction_to_productions: (Hash[Symbol, Rule] productions) -> void
+end

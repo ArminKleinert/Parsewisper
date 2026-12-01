@@ -1,0 +1,53 @@
+class Tramp
+  @msg_cache: Hash[MsgCacheKey, int]
+  @negative_listeners: Hash[int, Array[NegativeListener]]
+  @next_stack: Array[Procedure]
+  @nodes: Hash[ListenerKey, ListenerNode]
+
+  attr_accessor success: ParseMessage?
+
+  attr_reader grammar: Grammar
+
+  attr_reader text: String
+
+  attr_reader fail_index: int
+
+  attr_reader stack: Array[Procedure]
+
+  attr_reader failure: ParseFailure?
+
+  attr_reader generation: int
+
+  def initialize: (Grammar grammar, String text, int fail_index) -> void
+
+  # (creator: ListenerKey, negativeListener: NegativeListener) -> Nothing
+  def push_negative_listener: (ListenerKey creator, NegativeListener negative_listener) -> nil
+
+  def get_failure: () -> ParseFailure?
+
+  def next_generation: () -> void
+
+  # (frame: Procedure) -> Nothing
+  def add_to_stack: (Procedure frame) -> void
+
+  # () -> Nothing
+  def pop_stack: () -> void
+
+  # (frame: Procedure) -> Nothing
+  def add_to_next_stack: (Procedure frame) -> void
+
+  # (key: MsgCacheKey, defaultVal: Int) -> Int
+  def get_from_msg_cache: (MsgCacheKey key, int default_value) -> int
+
+  # (key: MsgCacheKey, defaultVal: Int) -> Nothing
+  def add_to_msg_cache: (MsgCacheKey key, int default_value) -> void
+
+  # (failure: ParseFailure) -> Nothing
+  def set_failure: (ParseFailure failure) -> void
+
+  # (nodeKey: ListenerKey): ListenerNode?
+  def get_node: (ListenerKey node_key) -> ListenerNode?
+
+  # (key: ListenerKey, node: ListenerNode) -> Nothing
+  def add_to_nodes: (ListenerKey key, ListenerNode node) -> void
+end

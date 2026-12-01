@@ -1,0 +1,10 @@
+class Gll
+  attr_reader tramp: Tramp
+  attr_reader iterative_deepening: bool
+  attr_reader grammar_printer: GrammarPrinter
+  attr_reader stop_early_on_empty_repetition: bool
+
+  private
+
+  def listener_exists?: (ListenerKey) -> bool
+end

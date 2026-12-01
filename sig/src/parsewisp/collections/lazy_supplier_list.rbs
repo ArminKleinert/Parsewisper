@@ -1,0 +1,16 @@
+class LazySupplierList[T]
+  @evaluated_part: Array[T]
+  @is_fully_evaluated: bool
+  @next_fn: (^ (int) -> T)?
+  @max_results: int
+
+  attr_reader is_fully_evaluated: bool
+
+  def initialize: (^ (int) -> T next_fn, int max_results) -> void
+
+  def each: () { (T element) -> void } -> self
+
+  def evaluate: -> nil
+
+  def evaluate_part: (int) -> T?
+end

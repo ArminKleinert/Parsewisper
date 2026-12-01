@@ -1,0 +1,11 @@
+class FlatResultSeq
+  @inner: Array[untyped]
+
+  def initialize: (Array[untyped] inner) -> void
+
+  def append_or_concat: -> untyped
+
+  def each: () { (untyped element) -> void } -> self
+
+  def to_list: -> Array[untyped]
+end
